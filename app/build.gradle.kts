@@ -18,10 +18,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file("release.keystore")
-            storePassword = "fabkorg2026"
-            keyAlias = "fabkorg"
-            keyPassword = "fabkorg2026"
+            storeFile = file(System.getenv("SIGNING_KEYSTORE") ?: "cle-absente.jks")
+            storePassword = System.getenv("SIGNING_PASSWORD")
+            keyAlias = "cle"
+            keyPassword = System.getenv("SIGNING_PASSWORD")
         }
     }
     buildTypes {
